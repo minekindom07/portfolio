@@ -89,14 +89,7 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 text-sm font-medium rounded-lg bg-accent/10 text-accent border border-accent/20 hover:bg-accent/20 hover:border-accent/40 transition-all duration-300"
-            >
-              Resume
-            </a>
+
           </div>
 
           {/* Mobile menu button */}
@@ -161,15 +154,7 @@ export function Navbar() {
                     </Link>
                   </motion.div>
                 ))}
-                <div className="section-divider my-2" />
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block px-4 py-3 text-sm font-medium rounded-lg bg-accent/10 text-accent border border-accent/20 text-center"
-                >
-                  Resume
-                </a>
+
               </div>
             </motion.div>
           )}

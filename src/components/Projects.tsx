@@ -5,31 +5,40 @@ import { motion } from "framer-motion";
 
 const projects = [
   {
-    title: "E-Commerce Platform",
+    title: "E-Commerce Store",
     description:
-      "A high-performance storefront built with Next.js, Stripe, and modern glassmorphism UI.",
+      "A premium digital marketplace with real-time inventory, secure payments, and a sleek user interface.",
     tech: ["Next.js", "TailwindCSS", "Stripe", "PostgreSQL"],
-    link: "#",
+    link: "https://ecommerce-delta-dun.vercel.app/",
     github: "#",
-    color: "#a78bfa", // Accent color
+    color: "#a78bfa",
   },
   {
-    title: "AI Dashboard",
+    title: "Apex Helmets",
     description:
-      "A data visualization dashboard integrating real-time AI analytics and charting features.",
-    tech: ["React", "Framer Motion", "Recharts", "AWS"],
-    link: "#",
+      "A high-end gear shop featuring 3D product previews and a seamless checkout experience for enthusiasts.",
+    tech: ["React", "Three.js", "Framer Motion", "Node.js"],
+    link: "https://agv-ecommerce.vercel.app/",
     github: "#",
-    color: "#818cf8", // Indigo hue
+    color: "#fb923c",
   },
   {
-    title: "Social Media App",
+    title: "MNG Constructions",
     description:
-      "A fully featured social network with real-time messaging, notifications, and media sharing.",
-    tech: ["Next.js", "MongoDB", "Socket.io", "AWS S3"],
+      "A modern construction firm website showcasing portfolio, services, and real-time project tracking.",
+    tech: ["TypeScript", "Next.js", "Framer Motion", "Prisma"],
     link: "#",
     github: "#",
-    color: "#34d399", // Emerald hue for variety
+    color: "#60a5fa",
+  },
+  {
+    title: "Tamil Content Hub",
+    description:
+      "A localized digital platform dedicated to high-quality Tamil content creation and community engagement.",
+    tech: ["Next.js", "TailwindCSS", "Firebase", "I18n"],
+    link: "#",
+    github: "https://github.com/minekindom07/tamil-techies",
+    color: "#f472b6",
   },
 ];
 
@@ -59,7 +68,14 @@ export function Projects() {
             <ScrollReveal key={project.title} delay={0.1 + index * 0.1}>
               <motion.div
                 whileHover={{ y: -6 }}
-                className="group relative flex flex-col justify-between h-full rounded-2xl border border-border bg-card p-6 overflow-hidden transition-all duration-300 hover:border-accent/30 hover:shadow-2xl hover:shadow-black/40"
+                onClick={() => {
+                  if (project.link !== "#") {
+                    window.open(project.link, "_blank", "noopener,noreferrer");
+                  }
+                }}
+                className={`group relative flex flex-col justify-between h-full rounded-2xl border border-border bg-card p-6 overflow-hidden transition-all duration-300 hover:border-accent/30 hover:shadow-2xl hover:shadow-black/40 ${
+                  project.link !== "#" ? "cursor-pointer" : ""
+                }`}
                 style={
                   {
                     "--brand-color": project.color,
@@ -86,7 +102,10 @@ export function Projects() {
                     <div className="flex gap-3">
                       <a
                         href={project.github}
-                        className="hover:text-accent transition-colors"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="relative z-20 hover:text-accent transition-colors"
                         aria-label="GitHub Link"
                       >
                         <svg
@@ -99,7 +118,10 @@ export function Projects() {
                       </a>
                       <a
                         href={project.link}
-                        className="hover:text-accent transition-colors"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="relative z-20 hover:text-accent transition-colors"
                         aria-label="External Link"
                       >
                         <svg
